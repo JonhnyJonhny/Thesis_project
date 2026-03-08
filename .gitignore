@@ -1,0 +1,18 @@
+# Ignore the Python environment
+.venv/
+__pycache__/
+
+# Ignore the heavy audio and data folders
+Sample/
+Thesis_Output_Data/
+Seperated/
+
+# Ignore stray audio files
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# Ignore ffmpeg folder
+ffmpeg/
+ffmpeg_shared/

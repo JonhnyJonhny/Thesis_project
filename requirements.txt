@@ -1,0 +1,12 @@
+torch
+torchaudio
+torchopenl3
+demucs
+numpy
+pandas
+six
+scikit-learn
+matplotlib
+seaborn
+soundfile
+typing_extensions
