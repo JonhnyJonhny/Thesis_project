@@ -9,7 +9,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 OUTPUT_DIR = Path("Thesis_Output_Data")
 
-TARGET_STEM = "drums"
+TARGET_STEM = "other"
 
 def load_embedding(data_dir):
     embedding = {}
@@ -52,12 +52,16 @@ def generate_compatibility(embedding):
             emb_a = embedding[name_a]
             emb_b = embedding[name_b]
 
-            score = cosine_similarity(emb_a,emb_b)[0][0] 
-
+            score = np.corrcoef(emb_a.flatten(), emb_b.flatten())[0,1]
             compatibility_matrix[i, j] = score
 
             if i < j:
                 print(f"{name_a} <--> {name_b}: {score:.4f}")
+    BASELINE = 0.85
+
+    compatibility_matrix = (compatibility_matrix - BASELINE) / (1.0 - BASELINE)
+
+    compatibility_matrix = np.clip(compatibility_matrix, 0, 1)
 
     plt.figure(figsize=(10,8))
     sns.heatmap(
