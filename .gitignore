@@ -16,3 +16,6 @@ Seperated/
 # Ignore ffmpeg folder
 ffmpeg/
 ffmpeg_shared/
+
+#ignore images
+*.png

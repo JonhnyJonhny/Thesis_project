@@ -4,7 +4,6 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 from pathlib import Path
-from sklearn.metrics.pairwise import cosine_similarity
 
 
 OUTPUT_DIR = Path("Thesis_Output_Data")
@@ -15,7 +14,7 @@ def load_embedding(data_dir):
     embedding = {}
 
     if not data_dir.exists():
-        print(f"Error: Directory '{data_dir} not found. run pipeline first!")
+        print(f"Error: Directory '{data_dir}' not found. Run pipeline first!")
         return{}
 
     for song_folder in data_dir.iterdir():

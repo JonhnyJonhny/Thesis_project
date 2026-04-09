@@ -112,21 +112,17 @@ class AudioAnalysisPipeline:
 
         print("  -> Generating OpenL3 Embedding...")
 
-        for i, source_names in enumerate(self.source_names):
-            stem_audio = sources[i] 
+        for i, source_name in enumerate(self.source_names):
+            stem_audio = sources[i]
 
-
-            wav_path = song_folder / f"{source_names}.wav"
-            torchaudio.save(wav_path, stem_audio.cpu(),self.sample_rate)
-
+            wav_path = song_folder / f"{source_name}.wav"
+            torchaudio.save(wav_path, stem_audio.cpu(), self.sample_rate)
 
             embeddings = self.get_l3_embeddings(stem_audio.cpu())
 
+            np.save(song_folder / f"{source_name}_emb.npy", embeddings)
 
-
-            np.save(song_folder / f"{source_names}_emb.npy", embeddings)
-
-            np.save(song_folder / f"{source_names}_mean.npy", embeddings.mean(axis=0))
+            np.save(song_folder / f"{source_name}_mean.npy", embeddings.mean(axis=0))
 
         print(f"  ->DONE! save to: {song_folder}")
 
@@ -157,7 +153,7 @@ if __name__ == "__main__":
     # 2. INSTANTLY GENERATE THE GRAPH
     print("\n--- Audio Processing Complete! Generating Heatmap... ---")
     
-    import Cosine_similarity 
+    import Math 
     
-    data = Cosine_similarity.load_embedding(Cosine_similarity.OUTPUT_DIR)
-    Cosine_similarity.generate_compatibility(data)
+    data = Math.load_embedding(OUTPUT_FOLDER)
+    Math.generate_compatibility(data)
