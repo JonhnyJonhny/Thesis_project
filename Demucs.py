@@ -155,5 +155,19 @@ if __name__ == "__main__":
     
     import Math 
     
-    data = Math.load_embedding(OUTPUT_FOLDER)
-    Math.generate_compatibility(data)
+    all_pairs = []
+    for stem in Math.TARGET_STEMS:
+        data = Math.load_embedding(OUTPUT_FOLDER, stem)
+        df_pairs = Math.generate_compatibility(data, stem)
+        if df_pairs is not None:
+            all_pairs.append(df_pairs.rename(columns={"Score": stem}))
+
+    if all_pairs:
+        combined = all_pairs[0]
+        for df in all_pairs[1:]:
+            combined = combined.merge(df, on=["Song A", "Song B"], how="outer")
+        import pandas as pd
+        combined["Average"] = combined[Math.TARGET_STEMS].mean(axis=1).round(4)
+        combined = combined.sort_values("Average", ascending=False)
+        combined.to_csv("Compatibility_All_Stems.csv", index=False)
+        print(f"\nCombined CSV saved to: Compatibility_All_Stems.csv")
